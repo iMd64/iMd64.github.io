@@ -1,0 +1,1029 @@
+/* ==========================================================================
+   NEXUS — Orbital Academic Archive
+   Art Direction: Flight-Deck Instrumentation & Archival Manual Brutalism
+   ========================================================================== */
+
+:root {
+  /* Orbital Night (Default) */
+  --void: #07080a;
+  --hull: #0f1115;
+  --hull-elevated: #15181f;
+  --ink: #ece9e2;
+  --ink-secondary: #949aa6;
+  --ink-dim: #5f6673;
+  --rule: #232730;
+  --rule-strong: #3b4252;
+
+  /* Strict 2-accent system */
+  --signal: #ff4d00;
+  --on-signal: #07080a;
+  --titanium: #c8bfa8;
+
+  /* Typography — zero Inter / Roboto / Poppins / system-ui */
+  --font-display: "Syne", "Arial Black", sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  /* Lunar Daylight / Flight Manual Print */
+  --void: #eae6dc;
+  --hull: #e1ddd2;
+  --hull-elevated: #d7d2c5;
+  --ink: #111317;
+  --ink-secondary: #434852;
+  --ink-dim: #6f747f;
+  --rule: #c1bbb0;
+  --rule-strong: #111317;
+
+  --signal: #d43800;
+  --on-signal: #faf8f2;
+  --titanium: #6e6146;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--void);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--void);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+/* Structural container */
+.shell {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.5vw, 44px);
+}
+
+/* ==========================================================================
+   TOP TELEMETRY BAR (Matte, solid, zero frosted glass)
+   ========================================================================== */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--void);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 58px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-emblem {
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+}
+
+.brand-rev {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.08em;
+}
+
+.telemetry-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.telemetry-sep {
+  color: var(--rule-strong);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--signal);
+  display: inline-block;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px 0 8px;
+  background: var(--hull);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.mode-key {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.65rem;
+  color: var(--titanium);
+}
+
+.mode-switch:hover {
+  background: var(--ink);
+  color: var(--void);
+  border-color: var(--ink);
+}
+
+.mode-switch:hover .mode-key {
+  border-color: var(--void);
+  color: var(--void);
+}
+
+/* ==========================================================================
+   ASYMMETRIC EDITORIAL MASTHEAD + ORBITAL PLOTTER
+   ========================================================================== */
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+}
+
+.masthead-primary {
+  padding: clamp(40px, 6vw, 84px) clamp(24px, 4vw, 56px) clamp(40px, 5vw, 68px) 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.masthead-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--titanium);
+}
+
+.kicker-rule {
+  flex: 1;
+  max-width: 96px;
+  height: 1px;
+  background-color: var(--rule-strong);
+}
+
+.display-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.display-pre {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--signal);
+}
+
+.display-word {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10.5vw, 8.75rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  margin-left: -0.04em;
+}
+
+.masthead-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(200px, 0.85fr);
+  gap: 32px;
+  align-items: end;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.masthead-lead {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+}
+
+.metrics-ledger {
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.metric-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.metric-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+}
+
+.metric-row dd {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Orbital Plotter Panel */
+.plotter-panel {
+  padding: clamp(24px, 3vw, 36px) 0 clamp(24px, 3vw, 36px) clamp(24px, 3.5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plotter-head,
+.plotter-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.plotter-stage {
+  background-color: var(--hull);
+  border: 1px solid var(--rule);
+  padding: 14px;
+  position: relative;
+  /* Machined corner chamfer */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  cursor: crosshair;
+}
+
+.orbital-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-frame {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.svg-axis {
+  stroke: var(--rule);
+  stroke-width: 0.85;
+}
+
+.svg-ticks line {
+  stroke: var(--titanium);
+  stroke-width: 1.25;
+}
+
+.svg-arc {
+  fill: none;
+  stroke: var(--titanium);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.svg-arc-secondary {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.svg-sweep-outer {
+  transform-origin: 180px 180px;
+  animation: orbit-spin 72s linear infinite;
+}
+
+.svg-sweep-inner {
+  transform-origin: 180px 180px;
+  animation: orbit-spin-rev 46s linear infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-ring {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 4;
+  transition: stroke 0.16s ease, stroke-width 0.16s ease;
+}
+
+.orbit-ring.is-active {
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+
+.svg-core-frame {
+  fill: var(--void);
+  stroke: var(--titanium);
+  stroke-width: 1;
+}
+
+.svg-core-dot {
+  fill: var(--signal);
+}
+
+.orbit-node {
+  cursor: pointer;
+}
+
+.node-reticle {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.2;
+  transition: stroke 0.15s ease;
+}
+
+.node-dot {
+  fill: var(--ink);
+  stroke: var(--void);
+  stroke-width: 1.5;
+  transition: fill 0.15s ease, r 0.15s ease;
+}
+
+.node-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: var(--ink-secondary);
+  transition: fill 0.15s ease;
+  user-select: none;
+}
+
+.orbit-node:hover .node-dot,
+.orbit-node:focus-visible .node-dot,
+.orbit-node.is-active .node-dot {
+  fill: var(--signal);
+}
+
+.orbit-node:hover .node-reticle,
+.orbit-node:focus-visible .node-reticle,
+.orbit-node.is-active .node-reticle {
+  stroke: var(--signal);
+}
+
+.orbit-node:hover .node-label,
+.orbit-node:focus-visible .node-label,
+.orbit-node.is-active .node-label {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.plotter-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.plotter-target-label {
+  color: var(--signal);
+  flex-shrink: 0;
+}
+
+.plotter-target-value {
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   SECTION HEADERS
+   ========================================================================== */
+
+.directory {
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.protocol {
+  padding: clamp(56px, 7vw, 96px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.section-index {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.index-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--signal);
+  letter-spacing: 0.08em;
+}
+
+.section-bar h2 {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.section-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+/* ==========================================================================
+   ASYMMETRIC EXPOSED-HAIRLINE COURSE MATRIX
+   ========================================================================== */
+
+.sector-matrix {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.sector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, 3vw, 38px);
+  background-color: var(--void);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+/* Top aerospace signal rail — zero floaty hover lift */
+.sector::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s var(--ease-mech);
+}
+
+.sector:hover,
+.sector:focus-visible,
+.sector.is-locked {
+  background-color: var(--hull);
+}
+
+.sector:hover::before,
+.sector:focus-visible::before,
+.sector.is-locked::before {
+  transform: scaleX(1);
+}
+
+/* Asymmetric column choreography */
+.sector-lead {
+  grid-column: span 7;
+  min-height: 310px;
+}
+
+.sector-compact {
+  grid-column: span 5;
+  min-height: 310px;
+}
+
+.sector-strip {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(240px, 3fr);
+  gap: 32px;
+  align-items: center;
+  min-height: 0;
+}
+
+.sector-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sector-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.sector-num {
+  color: var(--ink-dim);
+}
+
+.sector-code {
+  padding: 3px 8px;
+  border: 1px solid var(--rule-strong);
+  color: var(--titanium);
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.sector:hover .sector-code,
+.sector:focus-visible .sector-code,
+.sector.is-locked .sector-code {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.sector-glyph {
+  color: var(--ink-dim);
+  transition: color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.sector:hover .sector-glyph,
+.sector:focus-visible .sector-glyph,
+.sector.is-locked .sector-glyph {
+  color: var(--ink);
+}
+
+.sector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+}
+
+.sector-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.sector-lead .sector-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+}
+
+.sector-compact .sector-title {
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+}
+
+.sector-strip .sector-title {
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  margin-top: 14px;
+}
+
+.sector-desc {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 58ch;
+}
+
+.sector-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.sector-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+}
+
+.sector-volume {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sector-keyhint {
+  color: var(--ink-dim);
+}
+
+/* Mechanical high-contrast inversion actuator */
+.sector-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.launch-arrow {
+  display: inline-block;
+  transition: transform 0.16s var(--ease-mech);
+}
+
+.sector:hover .sector-launch,
+.sector:focus-visible .sector-launch,
+.sector.is-locked .sector-launch {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+
+.sector:hover .launch-arrow,
+.sector:focus-visible .launch-arrow,
+.sector.is-locked .launch-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Strip-specific layout for 5th course */
+.strip-desc {
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  padding: 0 32px;
+}
+
+.strip-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.strip-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+}
+
+/* ==========================================================================
+   02 // ARCHIVAL PROTOCOL (Editorial Manifesto + Spec Ledger)
+   ========================================================================== */
+
+.protocol-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.protocol-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+
+.protocol-copy {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 44ch;
+}
+
+.spec-ledger {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.spec-item {
+  display: grid;
+  grid-template-columns: 58px minmax(150px, 0.9fr) minmax(0, 1.3fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spec-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--signal);
+  letter-spacing: 0.08em;
+}
+
+.spec-name {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.spec-detail {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   COLOPHON FOOTER
+   ========================================================================== */
+
+.colophon {
+  background-color: var(--hull);
+}
+
+.colophon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.colophon-left,
+.colophon-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.colophon-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.colophon-meta {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.colophon-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.shortcut-legend {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.colophon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.colophon-link:hover {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS & MOTION PREFERENCES
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .masthead-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead-primary {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding-right: 0;
+  }
+
+  .plotter-panel {
+    padding-left: 0;
+  }
+
+  .plotter-stage {
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .sector-lead,
+  .sector-compact {
+    grid-column: span 6;
+  }
+
+  .sector-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .strip-desc {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+  }
+
+  .strip-action {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .protocol-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .telemetry-coords,
+  .brand-rev,
+  .shortcut-legend {
+    display: none;
+  }
+
+  .masthead-lower {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .metrics-ledger {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+  }
+
+  .sector-lead,
+  .sector-compact {
+    grid-column: span 12;
+    min-height: 0;
+  }
+
+  .spec-item {
+    grid-template-columns: 48px 1fr;
+    row-gap: 4px;
+  }
+
+  .spec-detail {
+    grid-column: 2;
+  }
+
+  .strip-action {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

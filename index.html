@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Orbital Academic Archive</title>
+  <meta name="description" content="Central gateway to high-quality study notes for Computer Engineering courses at Istanbul Aydın University. HCI, Data Mining, Cloud Architecture, MIS & Project Management." />
+  <meta name="author" content="imd64" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307080A'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23ECE9E2' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='30' stroke='%235F6673' stroke-width='1'/><line x1='2' y1='16' x2='30' y2='16' stroke='%235F6673' stroke-width='1'/><rect x='13.5' y='13.5' width='5' height='5' fill='%23FF4D00'/></svg>" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("nexus-theme");
+      if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+</head>
+<body>
+  <!-- Top Telemetry Bar -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="#top" class="brand" aria-label="NEXUS Home">
+        <svg class="brand-emblem" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+          <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="0.75" opacity="0.45" />
+          <line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="0.75" opacity="0.45" />
+          <rect x="9.5" y="9.5" width="5" height="5" fill="var(--signal)" />
+        </svg>
+        <span class="brand-name">NEXUS</span>
+        <span class="brand-rev">// ARCHIVE 04</span>
+      </a>
+
+      <div class="telemetry-strip" aria-live="polite">
+        <span class="telemetry-item">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>IAU · CENG</span>
+        </span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span class="telemetry-item telemetry-coords">41.0082°N 28.9784°E</span>
+        <span class="telemetry-sep telemetry-coords" aria-hidden="true">/</span>
+        <span class="telemetry-item" id="utc-clock">UTC 00:00:00</span>
+      </div>
+
+      <nav class="nav" aria-label="Display controls">
+        <button id="theme-toggle" class="mode-switch" type="button" aria-label="Toggle night and daylight manual theme">
+          <span class="mode-key" aria-hidden="true">T</span>
+          <span class="mode-label" id="theme-label">NIGHT DECK</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Masthead + Interactive Orbital Plotter -->
+    <section class="masthead">
+      <div class="shell masthead-grid">
+        <div class="masthead-primary">
+          <div class="masthead-kicker">
+            <span>ISTANBUL AYDIN UNIVERSITY</span>
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span>COMPUTER ENGINEERING</span>
+          </div>
+
+          <h1 class="display-title">
+            <span class="display-pre">THE KNOWLEDGE</span>
+            <span class="display-word">NEXUS</span>
+          </h1>
+
+          <div class="masthead-lower">
+            <p class="masthead-lead">
+              A single gateway to publication-quality study notes, exam roadmaps, and lecture archives.
+              Five courses. One constellation of mastery.
+            </p>
+
+            <dl class="metrics-ledger">
+              <div class="metric-row">
+                <dt>ACTIVE SECTORS</dt>
+                <dd>05</dd>
+              </div>
+              <div class="metric-row">
+                <dt>INDEXED MODULES</dt>
+                <dd>60+</dd>
+              </div>
+              <div class="metric-row">
+                <dt>SIGNAL CLARITY</dt>
+                <dd>∞</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Interactive 2D Orbital Sector Plotter -->
+        <aside class="plotter-panel" aria-label="Orbital course sector map">
+          <div class="plotter-head">
+            <span>SECTOR EPHEMERIS</span>
+            <span id="plotter-coords">AZ 000° · EL +00°</span>
+          </div>
+
+          <div class="plotter-stage" id="plotter-stage">
+            <svg class="orbital-svg" viewBox="0 0 360 360" role="img" aria-label="Concentric orbital diagram displaying 5 course nodes">
+              <!-- Outer calibration ring & axes -->
+              <circle cx="180" cy="180" r="164" class="svg-frame" />
+              <line x1="180" y1="10" x2="180" y2="350" class="svg-axis" />
+              <line x1="10" y1="180" x2="350" y2="180" class="svg-axis" />
+
+              <!-- Degree ticks -->
+              <g class="svg-ticks">
+                <line x1="180" y1="12" x2="180" y2="22" />
+                <line x1="180" y1="338" x2="180" y2="348" />
+                <line x1="12" y1="180" x2="22" y2="180" />
+                <line x1="338" y1="180" x2="348" y2="180" />
+              </g>
+
+              <!-- Slow mechanical radar arcs -->
+              <g class="svg-sweep-outer">
+                <circle cx="180" cy="180" r="154" class="svg-arc" stroke-dasharray="28 96 6 240" />
+              </g>
+              <g class="svg-sweep-inner">
+                <circle cx="180" cy="180" r="78" class="svg-arc-secondary" stroke-dasharray="18 140 8 80" />
+              </g>
+
+              <!-- Five course orbits -->
+              <circle cx="180" cy="180" r="142" class="orbit-ring" data-orbit="COM481" />
+              <circle cx="180" cy="180" r="116" class="orbit-ring" data-orbit="SEN431" />
+              <circle cx="180" cy="180" r="92"  class="orbit-ring" data-orbit="SEN421" />
+              <circle cx="180" cy="180" r="68"  class="orbit-ring" data-orbit="COM439" />
+              <circle cx="180" cy="180" r="44"  class="orbit-ring" data-orbit="MEN412" />
+
+              <!-- Core origin -->
+              <rect x="176" y="176" width="8" height="8" transform="rotate(45 180 180)" class="svg-core-frame" />
+              <circle cx="180" cy="180" r="2.5" class="svg-core-dot" />
+
+              <!-- Interactive Satellite Nodes -->
+              <g class="orbit-node" data-target="COM481" tabindex="0" role="button" aria-label="Jump to COM481 Human-Computer Interaction">
+                <rect x="287" y="89" width="18" height="18" class="node-reticle" />
+                <circle cx="296" cy="98" r="4.5" class="node-dot" />
+                <text x="296" y="82" text-anchor="middle" class="node-label">COM481</text>
+              </g>
+
+              <g class="orbit-node" data-target="SEN431" tabindex="0" role="button" aria-label="Jump to SEN431 Data Mining">
+                <rect x="269" y="232" width="18" height="18" class="node-reticle" />
+                <circle cx="278" cy="241" r="4.5" class="node-dot" />
+                <text x="278" y="264" text-anchor="middle" class="node-label">SEN431</text>
+              </g>
+
+              <g class="orbit-node" data-target="SEN421" tabindex="0" role="button" aria-label="Jump to SEN421 Cloud Architecture and Services">
+                <rect x="93" y="220" width="18" height="18" class="node-reticle" />
+                <circle cx="102" cy="229" r="4.5" class="node-dot" />
+                <text x="102" y="252" text-anchor="middle" class="node-label">SEN421</text>
+              </g>
+
+              <g class="orbit-node" data-target="COM439" tabindex="0" role="button" aria-label="Jump to COM439 Management Information Systems">
+                <rect x="117" y="129" width="18" height="18" class="node-reticle" />
+                <circle cx="126" cy="138" r="4.5" class="node-dot" />
+                <text x="114" y="123" text-anchor="end" class="node-label">COM439</text>
+              </g>
+
+              <g class="orbit-node" data-target="MEN412" tabindex="0" role="button" aria-label="Jump to MEN412 Project Management in Engineering">
+                <rect x="165" y="127" width="18" height="18" class="node-reticle" />
+                <circle cx="174" cy="136" r="4.5" class="node-dot" />
+                <text x="174" y="120" text-anchor="middle" class="node-label">MEN412</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="plotter-foot">
+            <span class="plotter-target-label">TARGET</span>
+            <span class="plotter-target-value" id="plotter-readout">STANDBY // SELECT SECTOR [1–5]</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 // Orbital Course Directory -->
+    <section class="directory" aria-labelledby="directory-heading">
+      <div class="shell">
+        <div class="section-bar">
+          <div class="section-index">
+            <span class="index-num">01</span>
+            <h2 id="directory-heading">COURSE SECTORS</h2>
+          </div>
+          <p class="section-note">SELECT A DOMAIN TO ENTER ITS DEDICATED STUDY CORE · PRESS KEYS [1–5] TO LOCK</p>
+        </div>
+
+        <div class="sector-matrix">
+          <!-- 01: HCI (7 columns) -->
+          <a
+            href="https://imd64.github.io/HCI/"
+            class="sector sector-lead"
+            id="sector-COM481"
+            data-code="COM481"
+            data-key="1"
+            data-url="IMD64.GITHUB.IO/HCI/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="sector-top">
+              <div class="sector-id">
+                <span class="sector-num">01</span>
+                <span class="sector-code">COM481</span>
+              </div>
+              <svg class="sector-glyph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <line x1="12" y1="1" x2="12" y2="5" stroke="currentColor" stroke-width="1.25" />
+                <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="1.25" />
+                <line x1="1" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="1.25" />
+                <line x1="19" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+            </div>
+
+            <div class="sector-body">
+              <h3 class="sector-title">Human–Computer Interaction</h3>
+              <p class="sector-desc">
+                Usability engineering, cognitive models, Nielsen heuristics, Fitts’s Law, WCAG, dark patterns &amp; Human–AI interaction. Full weekly notes + Final Exam Roadmap.
+              </p>
+            </div>
+
+            <div class="sector-foot">
+              <div class="sector-stats">
+                <span class="sector-volume">14 MODULES</span>
+                <span class="sector-keyhint">[KEY 1]</span>
+              </div>
+              <span class="sector-launch">
+                <span>OPEN PORTAL</span>
+                <span class="launch-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- 02: Data Mining (5 columns) -->
+          <a
+            href="https://imd64.github.io/Data-Mining/"
+            class="sector sector-compact"
+            id="sector-SEN431"
+            data-code="SEN431"
+            data-key="2"
+            data-url="IMD64.GITHUB.IO/DATA-MINING/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="sector-top">
+              <div class="sector-id">
+                <span class="sector-num">02</span>
+                <span class="sector-code">SEN431</span>
+              </div>
+              <svg class="sector-glyph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12,2 22,8 22,16 12,22 2,16 2,8" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1" />
+                <line x1="2" y1="8" x2="22" y2="16" stroke="currentColor" stroke-width="1" />
+                <line x1="22" y1="8" x2="2" y2="16" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </div>
+
+            <div class="sector-body">
+              <h3 class="sector-title">Data Mining</h3>
+              <p class="sector-desc">
+                Knowledge Discovery pipeline, classification, clustering, association rules, WEKA labs, evaluation metrics &amp; geological drill-core lecture archives.
+              </p>
+            </div>
+
+            <div class="sector-foot">
+              <div class="sector-stats">
+                <span class="sector-volume">11+ WEEKS</span>
+                <span class="sector-keyhint">[KEY 2]</span>
+              </div>
+              <span class="sector-launch">
+                <span>OPEN PORTAL</span>
+                <span class="launch-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- 03: Cloud Architecture (5 columns) -->
+          <a
+            href="https://imd64.github.io/Cloud/"
+            class="sector sector-compact"
+            id="sector-SEN421"
+            data-code="SEN421"
+            data-key="3"
+            data-url="IMD64.GITHUB.IO/CLOUD/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="sector-top">
+              <div class="sector-id">
+                <span class="sector-num">03</span>
+                <span class="sector-code">SEN421</span>
+              </div>
+              <svg class="sector-glyph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <rect x="3" y="10" width="18" height="5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <rect x="3" y="17" width="18" height="4" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <circle cx="6.5" cy="5.5" r="0.9" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r="0.9" fill="currentColor" />
+              </svg>
+            </div>
+
+            <div class="sector-body">
+              <h3 class="sector-title">Cloud Architecture &amp; Services</h3>
+              <p class="sector-desc">
+                CompTIA Cloud+ aligned: virtualization, networking, IAM, storage tiers, IaC, performance golden signals &amp; 380+ slides of annotated study guides.
+              </p>
+            </div>
+
+            <div class="sector-foot">
+              <div class="sector-stats">
+                <span class="sector-volume">10 MODULES</span>
+                <span class="sector-keyhint">[KEY 3]</span>
+              </div>
+              <span class="sector-launch">
+                <span>OPEN PORTAL</span>
+                <span class="launch-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- 04: MIS (7 columns) -->
+          <a
+            href="https://imd64.github.io/MIS/"
+            class="sector sector-lead"
+            id="sector-COM439"
+            data-code="COM439"
+            data-key="4"
+            data-url="IMD64.GITHUB.IO/MIS/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="sector-top">
+              <div class="sector-id">
+                <span class="sector-num">04</span>
+                <span class="sector-code">COM439</span>
+              </div>
+              <svg class="sector-glyph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.25" />
+                <line x1="2" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="1.25" />
+                <line x1="9" y1="9" x2="9" y2="20" stroke="currentColor" stroke-width="1.25" />
+                <polyline points="12,16 15,13 17.5,15 20,11.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+            </div>
+
+            <div class="sector-body">
+              <h3 class="sector-title">Management Information Systems</h3>
+              <p class="sector-desc">
+                Interactive lecture tapes, digital enterprise, strategy &amp; competitive advantage, enterprise apps (ERP/SCM/CRM), ethics &amp; Laudon foundations.
+              </p>
+            </div>
+
+            <div class="sector-foot">
+              <div class="sector-stats">
+                <span class="sector-volume">6 WEEKS LIVE</span>
+                <span class="sector-keyhint">[KEY 4]</span>
+              </div>
+              <span class="sector-launch">
+                <span>OPEN PORTAL</span>
+                <span class="launch-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- 05: Project Management (Full-width 12-column horizontal flight strip) -->
+          <a
+            href="https://imd64.github.io/Project/"
+            class="sector sector-strip"
+            id="sector-MEN412"
+            data-code="MEN412"
+            data-key="5"
+            data-url="IMD64.GITHUB.IO/PROJECT/"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="strip-col strip-head">
+              <div class="sector-id">
+                <span class="sector-num">05</span>
+                <span class="sector-code">MEN412</span>
+              </div>
+              <h3 class="sector-title">Project Management in Engineering</h3>
+            </div>
+
+            <div class="strip-col strip-desc">
+              <p class="sector-desc">
+                From charter to critical path: 7-S &amp; ICOM frameworks, WBS, PDM networks, CPM/PERT, float calculations, Earned Value and engineering project lifecycle.
+              </p>
+            </div>
+
+            <div class="strip-col strip-action">
+              <div class="strip-meta">
+                <svg class="sector-glyph" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="4" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.25" />
+                  <circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.25" />
+                  <circle cx="12" cy="19" r="2.2" fill="none" stroke="currentColor" stroke-width="1.25" />
+                  <circle cx="20" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.25" />
+                  <line x1="6" y1="10.5" x2="10" y2="6.5" stroke="currentColor" stroke-width="1.25" />
+                  <line x1="6" y1="13.5" x2="10" y2="17.5" stroke="currentColor" stroke-width="1.25" />
+                  <line x1="14" y1="6.5" x2="18" y2="10.5" stroke="currentColor" stroke-width="1.25" />
+                  <line x1="14" y1="17.5" x2="18" y2="13.5" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <span class="sector-volume">6+ WEEKS PUBLISHED</span>
+                <span class="sector-keyhint">[KEY 5]</span>
+              </div>
+              <span class="sector-launch">
+                <span>OPEN PORTAL</span>
+                <span class="launch-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // Archival Protocol -->
+    <section class="protocol" aria-labelledby="protocol-heading">
+      <div class="shell">
+        <div class="section-bar">
+          <div class="section-index">
+            <span class="index-num">02</span>
+            <h2 id="protocol-heading">ARCHIVAL PROTOCOL</h2>
+          </div>
+          <p class="section-note">DESIGN SPECIFICATION FOR UNINTERRUPTED DEEP STUDY</p>
+        </div>
+
+        <div class="protocol-grid">
+          <div class="protocol-statement">
+            <h3 class="protocol-headline">Built for Deep Study.</h3>
+            <p class="protocol-copy">
+              Every linked portal is a self-contained, publication-quality archive —
+              linear reading, zero hidden content, exam-focused roadmaps, formulas, and verified lecture intelligence.
+              No paywalls. No clutter. Just clarity.
+            </p>
+          </div>
+
+          <ol class="spec-ledger">
+            <li class="spec-item">
+              <span class="spec-code">P-01</span>
+              <span class="spec-name">Zero-click visibility</span>
+              <span class="spec-detail">Continuous linear layouts with no accordion walls</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-code">P-02</span>
+              <span class="spec-name">Exam roadmaps</span>
+              <span class="spec-detail">High-yield synthesis mapped to assessment criteria</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-code">P-03</span>
+              <span class="spec-name">Math &amp; diagrams</span>
+              <span class="spec-detail">Formulas, network charts, and structured comparison tables</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-code">P-04</span>
+              <span class="spec-name">Dark study mode</span>
+              <span class="spec-detail">Low-glare matte surfaces tuned for late-night revision</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-code">P-05</span>
+              <span class="spec-name">GitHub Pages</span>
+              <span class="spec-detail">Zero-dependency static deployment, always reachable</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="shell colophon-inner">
+      <div class="colophon-left">
+        <span class="colophon-mark">NEXUS // 04</span>
+        <span class="colophon-meta">Open academic resource · Maintained by <strong>imd64</strong> · Deployed via GitHub Pages</span>
+      </div>
+
+      <div class="colophon-right">
+        <span class="shortcut-legend">[1–5] FOCUS SECTOR · [T] NIGHT/DAY</span>
+        <a href="https://github.com/imd64" class="colophon-link" target="_blank" rel="noopener">
+          <span>GITHUB</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

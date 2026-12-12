@@ -10,11 +10,11 @@ Live: *Deploy this repository to GitHub Pages*
 
 | Course | Code | Portal |
 |--------|------|--------|
-| Human–Computer Interaction | COM481 | [imd64.github.io/HCI](https://imd64.github.io/HCI/) |
-| Data Mining | SEN431 | [imd64.github.io/Data-Mining](https://imd64.github.io/Data-Mining/) |
-| Cloud Architecture & Services | SEN421 | [imd64.github.io/Cloud](https://imd64.github.io/Cloud/) |
-| Management Information Systems | COM439 | [imd64.github.io/MIS](https://imd64.github.io/MIS/) |
-| Project Management in Engineering | MEN412 | [imd64.github.io/Project](https://imd64.github.io/Project/) |
+| Human–Computer Interaction | COM481 | [imd64.github.io/COM481](https://imd64.github.io/COM481/) |
+| Data Mining | SEN431 | [imd64.github.io/SEN431](https://imd64.github.io/SEN431/) |
+| Cloud Architecture & Services | SEN421 | [imd64.github.io/SEN421](https://imd64.github.io/SEN421/) |
+| Management Information Systems | COM439 | [imd64.github.io/COM439](https://imd64.github.io/COM439/) |
+| Project Management in Engineering | MEN412 | [imd64.github.io/MEN412](https://imd64.github.io/MEN412/) |
 
 ---
 
